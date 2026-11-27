@@ -1,4 +1,4 @@
-<Project Sdk="Kiln.Sdk/0.2.0-dev.30.9">
+﻿<Project Sdk="Kiln.Sdk/0.2.0-dev.30.9">
   <!-- A network channel between this mod on the server and this mod in a player's game: typed messages each way. Docs: docs/kiln/services/network.md.
        Build: the output folder is the mod folder (FriendTp.dll + generated kiln.mod.json).
          dotnet build -t:KilnDeploy -p:KilnServer=<server folder> [-p:KilnReload=true]   copy into <server>/kiln/mods/<id>
@@ -15,5 +15,7 @@
     <!-- The mod runs in the server and in every player's game. KilnClients says what a joining player needs:
          "mod" (the default for side both): players without this mod are told so; "kiln": Kiln is enough. -->
     <KilnSide>both</KilnSide>
+    <DebugType>none</DebugType>
   </PropertyGroup>
 </Project>
+
