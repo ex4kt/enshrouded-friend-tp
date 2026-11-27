@@ -1,0 +1,19 @@
+<Project Sdk="Kiln.Sdk/0.2.0-dev.30.9">
+  <!-- A network channel between this mod on the server and this mod in a player's game: typed messages each way. Docs: docs/kiln/services/network.md.
+       Build: the output folder is the mod folder (FriendTp.dll + generated kiln.mod.json).
+         dotnet build -t:KilnDeploy -p:KilnServer=<server folder> [-p:KilnReload=true]   copy into <server>/kiln/mods/<id>
+         dotnet build -t:KilnPack                                                       <id>-<version>.zip
+       Every property is documented in Kiln.Sdk's Sdk/Kiln.Mod.targets and docs/kiln/modding/mdk.md. -->
+  <PropertyGroup>
+    <KilnModId>friend-tp</KilnModId>
+    <KilnModName>FriendTp</KilnModName>
+    <Version>0.1.0</Version>
+    <Description>Freunde-Teleport: F6 oeffnet eine Liste der Mitspieler, Klick teleportiert zu ihnen.</Description>
+    <!-- <PackageLicenseExpression>MIT</PackageLicenseExpression>   the licence others may use it under (kiln.mod.json "license") -->
+    <!-- Kiln service assemblies this mod uses (they ship with Kiln, never with the mod). -->
+    <KilnServices>Network;Players;Ui;World</KilnServices>
+    <!-- The mod runs in the server and in every player's game. KilnClients says what a joining player needs:
+         "mod" (the default for side both): players without this mod are told so; "kiln": Kiln is enough. -->
+    <KilnSide>both</KilnSide>
+  </PropertyGroup>
+</Project>
